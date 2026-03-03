@@ -81,6 +81,8 @@ pub enum HlMod {
     Macro,
     /// Used to differentiate individual elements within proc-macro calls.
     ProcMacro,
+    /// Used for module path segments.
+    Module,
     /// Mutable binding.
     Mutable,
     /// Used for public items.
@@ -161,6 +163,7 @@ impl HlTag {
                 SymbolKind::Module => "module",
                 SymbolKind::SelfParam => "self_keyword",
                 SymbolKind::SelfType => "self_type_keyword",
+                SymbolKind::SuperKeyword => "super_keyword",
                 SymbolKind::Static => "static",
                 SymbolKind::Struct => "struct",
                 SymbolKind::ToolModule => "tool_module",
@@ -233,6 +236,7 @@ impl HlMod {
         HlMod::IntraDocLink,
         HlMod::Library,
         HlMod::Macro,
+        HlMod::Module,
         HlMod::Mutable,
         HlMod::ProcMacro,
         HlMod::Public,
@@ -261,6 +265,7 @@ impl HlMod {
             HlMod::Library => "library",
             HlMod::Macro => "macro",
             HlMod::ProcMacro => "proc_macro",
+            HlMod::Module => "module",
             HlMod::Mutable => "mutable",
             HlMod::Public => "public",
             HlMod::Reference => "reference",

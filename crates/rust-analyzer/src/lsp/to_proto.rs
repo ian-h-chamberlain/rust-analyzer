@@ -71,7 +71,9 @@ pub(crate) fn symbol_kind(symbol_kind: SymbolKind) -> lsp_types::SymbolKind {
         | SymbolKind::Derive
         | SymbolKind::DeriveHelper => lsp_types::SymbolKind::FUNCTION,
         SymbolKind::CrateRoot => lsp_types::SymbolKind::PACKAGE,
-        SymbolKind::Module | SymbolKind::ToolModule => lsp_types::SymbolKind::MODULE,
+        SymbolKind::Module | SymbolKind::ToolModule | SymbolKind::SuperKeyword => {
+            lsp_types::SymbolKind::MODULE
+        }
         SymbolKind::TypeAlias | SymbolKind::TypeParam | SymbolKind::SelfType => {
             lsp_types::SymbolKind::TYPE_PARAMETER
         }
@@ -157,6 +159,7 @@ pub(crate) fn completion_item_kind(
             SymbolKind::Module => lsp_types::CompletionItemKind::MODULE,
             SymbolKind::SelfParam => lsp_types::CompletionItemKind::VALUE,
             SymbolKind::SelfType => lsp_types::CompletionItemKind::TYPE_PARAMETER,
+            SymbolKind::SuperKeyword => lsp_types::CompletionItemKind::KEYWORD,
             SymbolKind::Static => lsp_types::CompletionItemKind::VALUE,
             SymbolKind::Struct => lsp_types::CompletionItemKind::STRUCT,
             SymbolKind::Trait => lsp_types::CompletionItemKind::INTERFACE,
@@ -825,6 +828,7 @@ fn semantic_token_type_and_modifiers(
             SymbolKind::ValueParam => types::PARAMETER,
             SymbolKind::SelfParam => types::SELF_KEYWORD,
             SymbolKind::SelfType => types::SELF_TYPE_KEYWORD,
+            SymbolKind::SuperKeyword => types::SUPER_KEYWORD,
             SymbolKind::Local => types::VARIABLE,
             SymbolKind::Method => types::METHOD,
             SymbolKind::Function => types::FUNCTION,
@@ -896,6 +900,7 @@ fn semantic_token_type_and_modifiers(
             HlMod::Library => mods::LIBRARY,
             HlMod::Macro => mods::MACRO_MODIFIER,
             HlMod::ProcMacro => mods::PROC_MACRO_MODIFIER,
+            HlMod::Module => mods::MODULE,
             HlMod::Mutable => mods::MUTABLE,
             HlMod::Public => mods::PUBLIC,
             HlMod::Reference => mods::REFERENCE,

@@ -286,6 +286,7 @@ pub enum SymbolKind {
     Module,
     SelfParam,
     SelfType,
+    SuperKeyword,
     Static,
     Struct,
     ToolModule,

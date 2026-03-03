@@ -1576,3 +1576,36 @@ static STATIC: () = ();
         false,
     );
 }
+
+
+#[test]
+fn test_module_keywords() {
+    check_highlighting(
+        r#"
+mod outer {
+    pub fn outer_fn() {}
+    pub fn bar() {}
+    
+    mod inner {
+        use super::outer_fn;
+        use self::inner_fn;
+        use crate::outer;
+        use super::{self, bar};
+        
+        pub fn inner_fn() {
+            super::outer_fn();
+            self::inner_fn();
+            crate::outer::outer_fn();
+        }
+    }
+    
+    struct Foo;
+    impl Foo {
+        fn method(&self) {}
+    }
+}
+"#,
+        expect_file!["./test_data/highlight_module_keywords.html"],
+        false,
+    );
+}

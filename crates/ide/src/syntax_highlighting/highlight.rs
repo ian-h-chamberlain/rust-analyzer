@@ -376,6 +376,13 @@ fn highlight_name_ref(
                         h |= HlMod::Unsafe;
                     }
                 }
+                // The module modifier doesn't need to be emitted for module tags, but maybe
+                // should still be emitted for consistency? Like if a client wants to italicize all modules or something
+                Definition::Module(_)
+                    if matches!(name_ref.token_kind(), T![self] | T![super] | T![crate]) =>
+                {
+                    h |= HlMod::Module;
+                }
                 _ => (),
             }
 
@@ -410,9 +417,11 @@ fn highlight_name_ref(
     h.tag = match name_ref.token_kind() {
         T![Self] => HlTag::Symbol(SymbolKind::SelfType),
         T![self] => HlTag::Symbol(SymbolKind::SelfParam),
-        T![super] | T![crate] => HlTag::Keyword,
+        T![super] => HlTag::Symbol(SymbolKind::SuperKeyword),
+        T![crate] => HlTag::Keyword,
         _ => h.tag,
     };
+
     h
 }
 
